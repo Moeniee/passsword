@@ -21,7 +21,7 @@ def generate_password(size: int = 16, uppercase: bool = True, lowercase: bool = 
     if len(character_list) == 0:
         raise ValueError("You have to choose at least one filter")
     if size < len(character_list):
-        raise ValueError("The size must be equal the number of filters you choose")
+        raise ValueError("The size must be at least the number of filters you choose")
 
     required_character = []
 

@@ -1,4 +1,6 @@
 import argparse
+import sys
+from passsword.generate import generate_password
 
 
 def main():
@@ -17,6 +19,42 @@ def main():
         help="Generate password"
     )
 
+    generate.add_argument(
+        "-s", "--size",
+        type=int,
+        help="Size of password"
+    )
+
+
+    generate.add_argument(
+        "--no-uppercase",
+        action="store_false",
+        dest="uppercase",
+        help="Exclude uppercase letters"
+    )
+
+    generate.add_argument(
+        "--no-lowercase",
+        action="store_false",
+        dest="lowercase",
+        help="Exclude lowercase letters"
+    )
+
+    generate.add_argument(
+        "--no-number",
+        action="store_false",
+        dest="number",
+        help="Exclude numbers"
+    )
+
+    generate.add_argument(
+        "--no-symbol",
+        action="store_false",
+        dest="symbol",
+        help="Exclude symbols"
+    )
+
+
     subparsers.add_parser(
         "check",
         help="Check password"
@@ -27,12 +65,26 @@ def main():
         help="If your password is leaked on internet"
     )
 
+    def handle_gp(args):
+        words = {
+            "uppercase": args.uppercase,
+            "lowercase": args.lowercase,
+            "number": args.number,
+            "symbol": args.symbol
+        }
+
+        if args.size is not None:
+            words["size"] = args.size
+
+        print(generate_password(**words))
+
+    generate.set_defaults(func=handle_gp)
+
     args = parser.parse_args()
 
-    print(f"The chosen subcommand is: {args.command}")
-    if args.command == "generate":
-        print("generate")
-    elif args.command == "check":
-        print("check")
-    elif args.command == "leaked":
-        print("leaked")
+    try:
+        args.func(args)
+        sys.exit(0)
+    except ValueError as e:
+        print(f"[ERROR]: {e}", file=sys.stderr)
+        sys.exit(1)
