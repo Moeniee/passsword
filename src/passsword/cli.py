@@ -1,6 +1,12 @@
 import argparse
+
+import getpass
+
 import sys
+
 from passsword.generate import generate_password
+
+from passsword.evaluate import PasswordEvaluator
 
 
 def main():
@@ -55,12 +61,12 @@ def main():
     )
 
 
-    subparsers.add_parser(
+    check_parser = subparsers.add_parser(
         "check",
         help="Check password"
     )
 
-    subparsers.add_parser(
+    leaked = subparsers.add_parser(
         "leaked",
         help="If your password is leaked on internet"
     )
@@ -78,13 +84,29 @@ def main():
 
         print(generate_password(**words))
 
+    def handle_check(args):
+        password = getpass.getpass("Password: ")
+        evaluator = PasswordEvaluator()
+        assessment = evaluator.evaluate(password)
+
+        print(assessment.level.name)
+
+        for reason in assessment.reasons:
+            print(reason)
+
+    def handle_leaked(args):
+        print("not implemented yet", file=sys.stderr)
+
     generate.set_defaults(func=handle_gp)
+
+    check_parser.set_defaults(func=handle_check)
+
+    leaked.set_defaults(func=handle_leaked)
 
     args = parser.parse_args()
 
     try:
         args.func(args)
-        sys.exit(0)
     except ValueError as e:
         print(f"[ERROR]: {e}", file=sys.stderr)
         sys.exit(1)
