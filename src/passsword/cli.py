@@ -1,12 +1,9 @@
 import argparse
-
 import getpass
-
 import sys
 
-from passsword.generate import generate_password
-
 from passsword.evaluate import PasswordEvaluator
+from passsword.generate import generate_password
 
 
 def main():
