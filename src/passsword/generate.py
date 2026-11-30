@@ -2,7 +2,13 @@ import secrets
 import string
 
 
-def generate_password(size: int = 16, uppercase: bool = True, lowercase: bool = True, number: bool = True, symbol: bool = True) -> str:
+def generate_password(
+    size: int = 16,
+    uppercase: bool = True,
+    lowercase: bool = True,
+    number: bool = True,
+    symbol: bool = True,
+) -> str:
 
     if size <= 0:
         raise ValueError("The size of password cannot be zero or negative")
@@ -36,4 +42,4 @@ def generate_password(size: int = 16, uppercase: bool = True, lowercase: bool = 
 
     secrets.SystemRandom().shuffle(password)
 
-    return ''.join(password)
+    return "".join(password)

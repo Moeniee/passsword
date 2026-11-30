@@ -88,9 +88,7 @@ def test_zero_or_negative_size_raises(size):
 
 def test_no_filter_raises():
     with pytest.raises(ValueError):
-        generate_password(
-            uppercase=False, lowercase=False, number=False, symbol=False
-        )
+        generate_password(uppercase=False, lowercase=False, number=False, symbol=False)
 
 
 def test_size_smaller_than_number_of_filters_raises():
